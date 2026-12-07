@@ -1,12 +1,12 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-06T21:54:46.246399Z",
+  "generatedAt": "2026-12-07T03:32:28.043141Z",
   "yards": {
     "north": {
-      "status": "stale",
-      "checkedAt": "2026-12-06T13:35:34.471099Z",
+      "status": "partial",
+      "checkedAt": "2026-12-07T03:32:28.043141Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-north-1581/",
-      "message": "Full-page scan failed: HTTPSConnectionPool(host='www.pyp.com', port=443): Read timed out. (read timeout=35). Older snapshot retained; do not assume this is a complete current inventory.",
+      "message": "Scanned 59 populated publicly linked inventory pages (1465 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 59,
       "vehicleCount": 1465,
       "vehicles": [
@@ -24918,10 +24918,10 @@
       ]
     },
     "south": {
-      "status": "stale",
-      "checkedAt": "2026-12-06T13:35:34.471099Z",
+      "status": "partial",
+      "checkedAt": "2026-12-07T03:32:28.043141Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/",
-      "message": "Full-page scan failed: HTTPSConnectionPool(host='www.pyp.com', port=443): Read timed out. (read timeout=35). Older snapshot retained; do not assume this is a complete current inventory.",
+      "message": "Scanned 45 populated publicly linked inventory pages (1103 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 45,
       "vehicleCount": 1103,
       "vehicles": [
@@ -43679,10 +43679,10 @@
       ]
     },
     "island": {
-      "status": "stale",
-      "checkedAt": "2026-12-06T13:35:34.471099Z",
+      "status": "partial",
+      "checkedAt": "2026-12-07T03:32:28.043141Z",
       "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/",
-      "message": "Full-page scan failed: 503 Server Error: Service Unavailable for url: https://www.pyp.com/inventory/blue-island-1582/. Older snapshot retained; do not assume this is a complete current inventory.",
+      "message": "Scanned 73 populated publicly linked inventory pages (1824 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 73,
       "vehicleCount": 1824,
       "vehicles": [
@@ -74698,7 +74698,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-06T21:54:46.246399Z",
+      "checkedAt": "2026-12-07T03:32:28.043141Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1039 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -77714,7 +77714,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-2f37dc683e6c4b9ee11f9fa2",
+          "id": "summit-record-c4d09bbd9f408cd0e6c3e46d",
           "yard": "summit",
           "year": 2013,
           "make": "Nissan",
@@ -77901,7 +77901,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-db9d1cf7303e06212bffde2c",
+          "id": "summit-record-7df8a90b1caa13d86cc83f5a",
           "yard": "summit",
           "year": 2013,
           "make": "Nissan",
@@ -79839,7 +79839,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-ff90f3cc0b9dad78238d62aa",
+          "id": "summit-record-091196cad378987cabfe6d0a",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -80060,7 +80060,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-0518bf03c019f03f7a1a2659",
+          "id": "summit-record-e2b3a616b6d7fbefdb3e0877",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -80519,7 +80519,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-b26f7ce20140edb29fe47440",
+          "id": "summit-record-92edd770c759c69dbe4b5c46",
           "yard": "summit",
           "year": 2011,
           "make": "Honda",
@@ -81046,7 +81046,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-02eeb48db2067e40e172f03f",
+          "id": "summit-record-cf3dbf16fe43f1034db8430e",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -81148,7 +81148,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-afef5f82de1e13f4b379ada0",
+          "id": "summit-record-3603bc5e418c0687d03094fe",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -81165,7 +81165,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-5ee5cdaed99751962621d207",
+          "id": "summit-record-dbdff560d4ffb519f8eff34b",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -81199,7 +81199,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-ecb59a91551951535edd13b7",
+          "id": "summit-record-399cde879070dc9ab6409f63",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
@@ -82338,7 +82338,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-9e27882e0fe60f9c9e4d39b6",
+          "id": "summit-record-d284f911ac7459fe42ba5ca4",
           "yard": "summit",
           "year": 2010,
           "make": "Nissan",
@@ -82440,7 +82440,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-bb4794ebf65cac274df9c898",
+          "id": "summit-record-74c6e481db11ef0c9ef69634",
           "yard": "summit",
           "year": 2010,
           "make": "Nissan",
@@ -82848,7 +82848,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-524553545b3d4a4dcfdb12ce",
+          "id": "summit-record-9d94e5a1878307839e3bb162",
           "yard": "summit",
           "year": 2009,
           "make": "Honda",
@@ -82933,7 +82933,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-18a36e0d99426bdc6763856f",
+          "id": "summit-record-74421b71883e7721338602ca",
           "yard": "summit",
           "year": 2009,
           "make": "Nissan",
@@ -83171,7 +83171,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d4d08e054dddf5a1df69d4eb",
+          "id": "summit-record-b5ad7419a69e6aecc501abe9",
           "yard": "summit",
           "year": 2009,
           "make": "Nissan",
@@ -87455,7 +87455,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c1859035f6d55cf82f09a46d",
+          "id": "summit-record-7b0e46762443c452d20901a2",
           "yard": "summit",
           "year": 2005,
           "make": "Honda",
@@ -87846,7 +87846,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-6e12105e75d61dd91baafb81",
+          "id": "summit-record-12781dd35777571faac412e0",
           "yard": "summit",
           "year": 2005,
           "make": "Honda",
@@ -87999,7 +87999,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-5339ed698e3ce024ad39adc4",
+          "id": "summit-record-a8380042cffad408c751d6e1",
           "yard": "summit",
           "year": 2005,
           "make": "Honda",
@@ -88033,7 +88033,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-82afceff48ded8d05e224756",
+          "id": "summit-record-de4625f8e4686dad09179420",
           "yard": "summit",
           "year": 2005,
           "make": "Honda",
@@ -88203,7 +88203,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-607999df6e1d447a8276049d",
+          "id": "summit-record-b13d5df10553d01e753b8dcf",
           "yard": "summit",
           "year": 2004,
           "make": "Honda",
@@ -88475,7 +88475,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-8771e604e559dc7b5e420b58",
+          "id": "summit-record-211b729773a6f8a20486a079",
           "yard": "summit",
           "year": 2004,
           "make": "Honda",
@@ -88798,7 +88798,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-dcf9e88296a73d585198c584",
+          "id": "summit-record-3acaf1ea3977c00f10fe0e1b",
           "yard": "summit",
           "year": 2004,
           "make": "Honda",
@@ -88849,7 +88849,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-1a998381e520320a8c115256",
+          "id": "summit-record-62a4f11514be58fb7616464f",
           "yard": "summit",
           "year": 2004,
           "make": "Honda",
@@ -89223,7 +89223,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-082f407322b1950691fe5cad",
+          "id": "summit-record-94fafab665bff7c7bfc37e60",
           "yard": "summit",
           "year": 2003,
           "make": "Honda",
@@ -89631,7 +89631,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c375a00fae23ecf76fe56b44",
+          "id": "summit-record-948e2959038d6fc28cbf2cba",
           "yard": "summit",
           "year": 2003,
           "make": "Honda",
@@ -89682,7 +89682,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-e5e788f344da208617cffe7f",
+          "id": "summit-record-54eabd4ae774f16cc11c583c",
           "yard": "summit",
           "year": 2003,
           "make": "Honda",
@@ -89937,7 +89937,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-889d790aa0d277079e140cbb",
+          "id": "summit-record-e3dae98ba3e7e325a0f7efc4",
           "yard": "summit",
           "year": 2002,
           "make": "Honda",
@@ -89954,7 +89954,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-1904e71572127df9e1956dfd",
+          "id": "summit-record-ebb2f5d7aff12ed27d680ed5",
           "yard": "summit",
           "year": 2002,
           "make": "Honda",
@@ -90379,7 +90379,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-66821804dfe556f1e17f8b3a",
+          "id": "summit-record-b50c42e9812850dacb6d0261",
           "yard": "summit",
           "year": 2002,
           "make": "Honda",
@@ -90549,7 +90549,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c1e0b03ff61c4327cbfd1d38",
+          "id": "summit-record-0342c04f05fa06970061c3fb",
           "yard": "summit",
           "year": 2001,
           "make": "Honda",
@@ -90736,7 +90736,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-912c9028cee1aeafd9a70568",
+          "id": "summit-record-b41837b798679a34821689a0",
           "yard": "summit",
           "year": 2001,
           "make": "Honda",
