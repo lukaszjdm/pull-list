@@ -62,7 +62,7 @@ Example: `north,2016,Mazda,Mazda6,12,JM1GJ1U51G1409961,Sport,2.5L,Sedan`
 
 ## Status
 
-Working and in regular use, with ongoing changes to inventory coverage, part matching, and estimate quality. It is still a personal project, not a finished commercial product.
+Working and deployed, with ongoing changes to inventory coverage, part matching, and estimate quality. It is a personal project, not a finished commercial product.
 
 ## History
 
