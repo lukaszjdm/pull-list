@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="pull-list-logo.png" alt="Pull List" width="420">
+</p>
+
 # Pull List
 
 A mobile-first tool for planning salvage-yard parts runs. Pull List combines a regularly refreshed snapshot of vehicles in four Chicago-area yards with a research database of resellable parts, so you can see which cars on the lot are worth walking to, which parts to pull from them, and what each part is likely to net after costs.
