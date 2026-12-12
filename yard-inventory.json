@@ -1,10 +1,10 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-11T23:38:17.421903Z",
+  "generatedAt": "2026-12-12T14:51:55.289929Z",
   "yards": {
     "north": {
       "status": "partial",
-      "checkedAt": "2026-12-11T23:38:17.421903Z",
+      "checkedAt": "2026-12-12T14:51:55.289929Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-north-1581/",
       "message": "Scanned 59 populated publicly linked inventory pages (1458 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 59,
@@ -24800,7 +24800,7 @@
     },
     "south": {
       "status": "partial",
-      "checkedAt": "2026-12-11T23:38:17.421903Z",
+      "checkedAt": "2026-12-12T14:51:55.289929Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/",
       "message": "Scanned 44 populated publicly linked inventory pages (1097 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 44,
@@ -43459,7 +43459,7 @@
     },
     "island": {
       "status": "partial",
-      "checkedAt": "2026-12-11T23:38:17.421903Z",
+      "checkedAt": "2026-12-12T14:51:55.289929Z",
       "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/",
       "message": "Scanned 72 populated publicly linked inventory pages (1786 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 72,
@@ -73831,7 +73831,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-11T23:38:17.421903Z",
+      "checkedAt": "2026-12-12T14:51:55.289929Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1131 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -81539,7 +81539,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c83bb22f0df13ffbd60d968c",
+          "id": "summit-record-15f4d47a64e59bbec98a02c7",
           "yard": "summit",
           "year": 2010,
           "make": "Ford",
@@ -90515,7 +90515,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d7298d6ab05f9c2ca117bdc2",
+          "id": "summit-record-68fd3999a4138282ec5067bf",
           "yard": "summit",
           "year": 2002,
           "make": "GMC",
@@ -92470,7 +92470,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-8631ffb428a09ea0ab94f94b",
+          "id": "summit-record-f199a3fea898e42cf71baaa3",
           "yard": "summit",
           "year": 1998,
           "make": "Volkswagen",
