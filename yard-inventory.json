@@ -1,10 +1,10 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-18T16:17:56.590170Z",
+  "generatedAt": "2026-12-18T22:04:26.983997Z",
   "yards": {
     "north": {
       "status": "partial",
-      "checkedAt": "2026-12-18T16:17:56.590170Z",
+      "checkedAt": "2026-12-18T22:04:26.983997Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-north-1581/",
       "message": "Scanned 58 populated publicly linked inventory pages (1447 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 58,
@@ -24613,7 +24613,7 @@
     },
     "south": {
       "status": "partial",
-      "checkedAt": "2026-12-18T16:17:56.590170Z",
+      "checkedAt": "2026-12-18T22:04:26.983997Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/",
       "message": "Scanned 45 populated publicly linked inventory pages (1102 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 45,
@@ -36214,23 +36214,6 @@
           "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/"
         },
         {
-          "id": "south-1585-80783",
-          "yard": "south",
-          "year": 2004,
-          "make": "Nissan",
-          "model": "Quest",
-          "row": "34",
-          "space": "20",
-          "section": "Import",
-          "stock": "1585-80783",
-          "vin": "5N1BV28UX4N361298",
-          "availableDate": "2026-11-23",
-          "imageUrl": "https://cdn.pypapps.com/carbuy/CAR-FRONT-LEFT_26882221_front_left_corner.jpg?vehicle=2004",
-          "vehicleUrl": "https://www.pyp.com/inventory/chicago-south-1585/2004-nissan-quest/5N1BV28UX4N361298/",
-          "source": "Official LKQ public inventory page",
-          "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/"
-        },
-        {
           "id": "south-1585-80796",
           "yard": "south",
           "year": 2004,
@@ -36499,6 +36482,23 @@
           "availableDate": "2026-11-23",
           "imageUrl": "https://cdn.pypapps.com/carbuy/CAR-FRONT-LEFT_26872836_front_left_corner.jpg?vehicle=2012",
           "vehicleUrl": "https://www.pyp.com/inventory/chicago-south-1585/2012-volkswagen-cc/WVWMP7AN7CE502513/",
+          "source": "Official LKQ public inventory page",
+          "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/"
+        },
+        {
+          "id": "south-1585-80783",
+          "yard": "south",
+          "year": 2004,
+          "make": "Nissan",
+          "model": "Quest",
+          "row": "34",
+          "space": "20",
+          "section": "Import",
+          "stock": "1585-80783",
+          "vin": "5N1BV28UX4N361298",
+          "availableDate": "2026-11-23",
+          "imageUrl": "https://cdn.pypapps.com/carbuy/CAR-FRONT-LEFT_26882221_front_left_corner.jpg?vehicle=2004",
+          "vehicleUrl": "https://www.pyp.com/inventory/chicago-south-1585/2004-nissan-quest/5N1BV28UX4N361298/",
           "source": "Official LKQ public inventory page",
           "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/"
         },
@@ -43357,12 +43357,29 @@
     },
     "island": {
       "status": "partial",
-      "checkedAt": "2026-12-18T16:17:56.590170Z",
+      "checkedAt": "2026-12-18T22:04:26.983997Z",
       "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/",
-      "message": "Scanned 72 populated publicly linked inventory pages (1790 unique vehicles). Availability may change; verify at the yard.",
+      "message": "Scanned 72 populated publicly linked inventory pages (1791 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 72,
-      "vehicleCount": 1790,
+      "vehicleCount": 1791,
       "vehicles": [
+        {
+          "id": "island-1582-92427",
+          "yard": "island",
+          "year": 2003,
+          "make": "Lexus",
+          "model": "Rx300",
+          "row": "20",
+          "space": "2",
+          "section": "Import",
+          "stock": "1582-92427",
+          "vin": "JTJHF10U130295850",
+          "availableDate": "2026-12-18",
+          "imageUrl": "https://cdn.pypapps.com/carbuy/CAR-FRONT-LEFT_27007790_front_left_corner.jpg?vehicle=2003",
+          "vehicleUrl": "https://www.pyp.com/inventory/blue-island-1582/2003-lexus-rx300/JTJHF10U130295850/",
+          "source": "Official LKQ public inventory page",
+          "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/"
+        },
         {
           "id": "island-1582-92587",
           "yard": "island",
@@ -73797,7 +73814,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-18T16:17:56.590170Z",
+      "checkedAt": "2026-12-18T22:04:26.983997Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
