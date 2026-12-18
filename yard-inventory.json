@@ -1,10 +1,10 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-17T22:09:34.020710Z",
+  "generatedAt": "2026-12-18T01:30:09.705035Z",
   "yards": {
     "north": {
       "status": "partial",
-      "checkedAt": "2026-12-17T22:09:34.020710Z",
+      "checkedAt": "2026-12-18T01:30:09.705035Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-north-1581/",
       "message": "Scanned 57 populated publicly linked inventory pages (1422 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 57,
@@ -24188,7 +24188,7 @@
     },
     "south": {
       "status": "partial",
-      "checkedAt": "2026-12-17T22:09:34.020710Z",
+      "checkedAt": "2026-12-18T01:30:09.705035Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/",
       "message": "Scanned 44 populated publicly linked inventory pages (1093 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 44,
@@ -42779,7 +42779,7 @@
     },
     "island": {
       "status": "partial",
-      "checkedAt": "2026-12-17T22:09:34.020710Z",
+      "checkedAt": "2026-12-18T01:30:09.705035Z",
       "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/",
       "message": "Scanned 72 populated publicly linked inventory pages (1776 unique vehicles). Availability may change; verify at the yard.",
       "pageCount": 72,
@@ -72981,7 +72981,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-17T22:09:34.020710Z",
+      "checkedAt": "2026-12-18T01:30:09.705035Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1152 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
