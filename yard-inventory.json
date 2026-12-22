@@ -1,12 +1,12 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-21T23:03:27.204374Z",
+  "generatedAt": "2026-12-22T06:47:28.289475Z",
   "yards": {
     "north": {
-      "status": "partial",
+      "status": "stale",
       "checkedAt": "2026-12-21T23:03:27.204374Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-north-1581/",
-      "message": "Scanned 58 populated publicly linked inventory pages (1443 unique vehicles). Availability may change; verify at the yard.",
+      "message": "Full-page scan failed: No vehicle cards on first page: https://www.pyp.com/inventory/chicago-north-1581/. Older snapshot retained; do not assume this is a complete current inventory.",
       "pageCount": 58,
       "vehicleCount": 1443,
       "vehicles": [
@@ -24544,10 +24544,10 @@
       ]
     },
     "south": {
-      "status": "partial",
+      "status": "stale",
       "checkedAt": "2026-12-21T23:03:27.204374Z",
       "sourceUrl": "https://www.pyp.com/inventory/chicago-south-1585/",
-      "message": "Scanned 46 populated publicly linked inventory pages (1127 unique vehicles). Availability may change; verify at the yard.",
+      "message": "Full-page scan failed: No vehicle cards on first page: https://www.pyp.com/inventory/chicago-south-1585/. Older snapshot retained; do not assume this is a complete current inventory.",
       "pageCount": 46,
       "vehicleCount": 1127,
       "vehicles": [
@@ -43713,10 +43713,10 @@
       ]
     },
     "island": {
-      "status": "partial",
+      "status": "stale",
       "checkedAt": "2026-12-21T23:03:27.204374Z",
       "sourceUrl": "https://www.pyp.com/inventory/blue-island-1582/",
-      "message": "Scanned 72 populated publicly linked inventory pages (1777 unique vehicles). Availability may change; verify at the yard.",
+      "message": "Full-page scan failed: No vehicle cards on first page: https://www.pyp.com/inventory/blue-island-1582/. Older snapshot retained; do not assume this is a complete current inventory.",
       "pageCount": 72,
       "vehicleCount": 1777,
       "vehicles": [
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-21T23:03:27.204374Z",
+      "checkedAt": "2026-12-22T06:47:28.289475Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1154 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -92555,7 +92555,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-8e4ea699a6597a853fa9ecaa",
+          "id": "summit-record-3c98a0e5cbc7f1c3ca2ab142",
           "yard": "summit",
           "year": 1999,
           "make": "Lexus",
