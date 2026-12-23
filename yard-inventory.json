@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-23T11:32:52.486881Z",
+  "generatedAt": "2026-12-23T19:02:59.568820Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-23T11:32:52.486881Z",
+      "checkedAt": "2026-12-23T19:02:59.568820Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1156 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -74348,7 +74348,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-5523b18341a3d6c41b6eb5a5",
+          "id": "summit-record-83eb6f01639897c9d8071986",
           "yard": "summit",
           "year": 2016,
           "make": "Nissan",
@@ -74416,7 +74416,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d001b3bfeeebecb64f6e0d15",
+          "id": "summit-record-f56790ae00e02c7ce507497e",
           "yard": "summit",
           "year": 2016,
           "make": "Nissan",
@@ -74824,7 +74824,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-5dd9d67123f5a6de7674baa0",
+          "id": "summit-record-f7a92d783b6c0d2520b564b3",
           "yard": "summit",
           "year": 2016,
           "make": "Nissan",
@@ -75300,7 +75300,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-5ab556276cad5aeea2d3a6ab",
+          "id": "summit-record-92776cd2fbc5417c3aced41c",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75334,7 +75334,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-20c4e62f6183a1ef07e54f3f",
+          "id": "summit-record-ce9d5f5a74343f036d27f468",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75385,7 +75385,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-7f427e8fc394994798dd6ed2",
+          "id": "summit-record-4b89b917b9e835473b6b2b15",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75470,7 +75470,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-dd9e4c72a1b47804e7f4770e",
+          "id": "summit-record-1c0b0a2a9cc54c27fa8a80a6",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75487,7 +75487,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-2c431c823410404145553452",
+          "id": "summit-record-6524a00084de24435f87177b",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75810,7 +75810,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d55e1c183d2b34cd544a1d1d",
+          "id": "summit-record-679708132b035f6b1fc906e2",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
@@ -75827,7 +75827,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-ce760b6815820c96fd47483c",
+          "id": "summit-record-238813b1b14ce5f165b7aa8f",
           "yard": "summit",
           "year": 2015,
           "make": "Nissan",
