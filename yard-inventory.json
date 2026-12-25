@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-25T13:56:19.846898Z",
+  "generatedAt": "2026-12-25T19:53:54.730936Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-25T13:56:19.846898Z",
+      "checkedAt": "2026-12-25T19:53:54.730936Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -74093,7 +74093,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-495b59d07da65f1b980e7e5c",
+          "id": "summit-record-fb747a03502c919c3d4d5f97",
           "yard": "summit",
           "year": 2017,
           "make": "Nissan",
