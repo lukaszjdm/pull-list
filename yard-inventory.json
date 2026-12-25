@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-24T22:59:53.605247Z",
+  "generatedAt": "2026-12-25T06:11:41.413062Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-24T22:59:53.605247Z",
+      "checkedAt": "2026-12-25T06:11:41.413062Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -92623,7 +92623,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-8e4ea699a6597a853fa9ecaa",
+          "id": "summit-record-3c98a0e5cbc7f1c3ca2ab142",
           "yard": "summit",
           "year": 1999,
           "make": "Lexus",
