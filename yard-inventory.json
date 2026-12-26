@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-25T19:53:54.730936Z",
+  "generatedAt": "2026-12-26T00:06:40.949704Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-25T19:53:54.730936Z",
+      "checkedAt": "2026-12-26T00:06:40.949704Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -91450,7 +91450,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-7c0e58102207e48dc7b8921d",
+          "id": "summit-record-5bc01f9a858605431f41697d",
           "yard": "summit",
           "year": 2002,
           "make": "Jeep",
@@ -91960,7 +91960,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-2e1c3cc76f2be0f8a2a522b9",
+          "id": "summit-record-31ee43126d0bc63881bdb684",
           "yard": "summit",
           "year": 2001,
           "make": "Jeep",
@@ -92096,7 +92096,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-b08e55b1361939515ec4bbbe",
+          "id": "summit-record-c64c44110b5b062a7c8b33af",
           "yard": "summit",
           "year": 2000,
           "make": "Jeep",
@@ -92147,7 +92147,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-eea43d12ab8bd785be0a68ad",
+          "id": "summit-record-5a84264109c4633e4e856f26",
           "yard": "summit",
           "year": 2000,
           "make": "Jeep",
@@ -92181,7 +92181,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-90ef42ae8050048fa41f7421",
+          "id": "summit-record-facbf516d29d94a1da680329",
           "yard": "summit",
           "year": 2000,
           "make": "Jeep",
@@ -92759,7 +92759,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-a19530fa8134d38ec0c25797",
+          "id": "summit-record-c5827deaf50af3fce9f0d6f2",
           "yard": "summit",
           "year": 1998,
           "make": "Jeep",
@@ -92793,7 +92793,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-09f10f87eb84a34e52ea3d02",
+          "id": "summit-record-7bf746ab358dc3814152b757",
           "yard": "summit",
           "year": 1998,
           "make": "Jeep",
@@ -93150,7 +93150,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-475f040f5c3da52d40e6ebb0",
+          "id": "summit-record-bd8fef37415c8769c3085c72",
           "yard": "summit",
           "year": 1996,
           "make": "Jeep",
