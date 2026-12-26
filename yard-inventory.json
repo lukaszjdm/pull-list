@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-26T18:54:00.360864Z",
+  "generatedAt": "2026-12-26T23:42:26.147446Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-26T18:54:00.360864Z",
+      "checkedAt": "2026-12-26T23:42:26.147446Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -89886,7 +89886,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-0a6bcb639db870f1afd883df",
+          "id": "summit-record-10e7285fd7407681c46ef873",
           "yard": "summit",
           "year": 2003,
           "make": "Ford",
@@ -89971,7 +89971,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c838ec304f809629f9f6a132",
+          "id": "summit-record-51482b7ae87b225c3064104d",
           "yard": "summit",
           "year": 2003,
           "make": "Ford",
@@ -91042,7 +91042,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-50fd4112ac45b16cca88f7ab",
+          "id": "summit-record-1c5cc5384724401d9489a0f5",
           "yard": "summit",
           "year": 2002,
           "make": "Ford",
@@ -91399,7 +91399,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-8da3cfb93cbf37ded4706d86",
+          "id": "summit-record-94b30699da99ca054da499bc",
           "yard": "summit",
           "year": 2002,
           "make": "Ford",
@@ -91909,7 +91909,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-6309999b3264b2a4c1f92112",
+          "id": "summit-record-a9356e7437fc373ecde35108",
           "yard": "summit",
           "year": 2001,
           "make": "Ford",
@@ -91994,7 +91994,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-02768e48155bf64b7da5296a",
+          "id": "summit-record-531b9fe952e94652bb3ed1a1",
           "yard": "summit",
           "year": 2000,
           "make": "Honda",
@@ -92232,7 +92232,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c7653f8d17936cc8d40a6d66",
+          "id": "summit-record-419f73ee3c934cb82905c8a4",
           "yard": "summit",
           "year": 2000,
           "make": "Honda",
@@ -92351,7 +92351,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d4967631fda525fea9a928fa",
+          "id": "summit-record-51bbfa103150219b436ba66d",
           "yard": "summit",
           "year": 1999,
           "make": "Honda",
@@ -92385,7 +92385,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-eef8ed0c3719e026a94206a9",
+          "id": "summit-record-8eda6228f004f0706b16f935",
           "yard": "summit",
           "year": 1999,
           "make": "Honda",
@@ -92470,7 +92470,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-f09804a6b38a31144e485346",
+          "id": "summit-record-c86cd16f0c1fc23790006a3f",
           "yard": "summit",
           "year": 1999,
           "make": "Honda",
@@ -92504,7 +92504,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-722157362340e7ba0b3b62e1",
+          "id": "summit-record-d570c43929827d0c07ab2b6f",
           "yard": "summit",
           "year": 1999,
           "make": "Ford",
@@ -92589,7 +92589,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-fa621750c898ff254006e49a",
+          "id": "summit-record-3f649938b496da5dde118cca",
           "yard": "summit",
           "year": 1999,
           "make": "Honda",
@@ -92742,7 +92742,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-bc88a13c90a72d66bb408ef0",
+          "id": "summit-record-e10f41fe447ae63d38c19212",
           "yard": "summit",
           "year": 1998,
           "make": "Ford",
@@ -92810,7 +92810,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-b7c424e2ffb52bc57da5213f",
+          "id": "summit-record-dd10cb765c45936ef9e440eb",
           "yard": "summit",
           "year": 1998,
           "make": "Honda",
@@ -92827,7 +92827,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-c102cd6cd76bc325c3eac3dd",
+          "id": "summit-record-ee3e1c08e4055946ca0c39e4",
           "yard": "summit",
           "year": 1998,
           "make": "Honda",
@@ -92844,7 +92844,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-46060ec28aba6330b7e4e3c0",
+          "id": "summit-record-e19127e0130742b7417c58c1",
           "yard": "summit",
           "year": 1998,
           "make": "Honda",
@@ -92895,7 +92895,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-e932b54ac57bbadbf166f484",
+          "id": "summit-record-f63086988991960293620b05",
           "yard": "summit",
           "year": 1998,
           "make": "Ford",
@@ -92912,7 +92912,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-a75d77ae3be997fd66d9b116",
+          "id": "summit-record-d25bb5ae4c6d43db7919a15f",
           "yard": "summit",
           "year": 1997,
           "make": "Ford",
@@ -92980,7 +92980,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-1bb758a5859d22d57427451c",
+          "id": "summit-record-5ba74d164ec1bce018bee0f0",
           "yard": "summit",
           "year": 1997,
           "make": "Honda",
@@ -93269,7 +93269,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-7c73f9225109e60037155d5f",
+          "id": "summit-record-10788cc900c9039463ed37a8",
           "yard": "summit",
           "year": 1995,
           "make": "Ford",
