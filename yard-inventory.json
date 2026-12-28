@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-28T06:46:02.824401Z",
+  "generatedAt": "2026-12-28T19:08:18.289281Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-28T06:46:02.824401Z",
+      "checkedAt": "2026-12-28T19:08:18.289281Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -81352,7 +81352,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-118685c0163ff00d30a60eb6",
+          "id": "summit-record-39f84b0f06edefbaf6e916ae",
           "yard": "summit",
           "year": 2010,
           "make": "Toyota",
@@ -81777,7 +81777,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-fc7dd193218c646d5d2f6ce9",
+          "id": "summit-record-b86f69220a9c4cf9477fc78d",
           "yard": "summit",
           "year": 2010,
           "make": "Toyota",
