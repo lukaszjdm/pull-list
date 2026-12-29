@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-28T19:08:18.289281Z",
+  "generatedAt": "2026-12-29T02:59:52.378531Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-28T19:08:18.289281Z",
+      "checkedAt": "2026-12-29T02:59:52.378531Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1153 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -80757,7 +80757,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-99b0f275762c15a1d16dccf3",
+          "id": "summit-record-e70ed7d2668f9cbee6ce985a",
           "yard": "summit",
           "year": 2011,
           "make": "Nissan",
