@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-29T12:39:52.171948Z",
+  "generatedAt": "2026-12-29T21:15:04.905702Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-29T12:39:52.171948Z",
+      "checkedAt": "2026-12-29T21:15:04.905702Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1155 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -75793,7 +75793,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-d20cb0b1296b79632bbeb6ea",
+          "id": "summit-record-c32620b67a7b09d826e5afe3",
           "yard": "summit",
           "year": 2015,
           "make": "Chevrolet",
@@ -75810,7 +75810,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-e6dd5d6cef05ea649161f62f",
+          "id": "summit-record-62792a63dd8b4620ca410f24",
           "yard": "summit",
           "year": 2015,
           "make": "Chevrolet",
@@ -78462,7 +78462,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-62f35fd965db16e672406c3e",
+          "id": "summit-record-c279da362bf945c872957750",
           "yard": "summit",
           "year": 2012,
           "make": "Chevrolet",
@@ -78751,7 +78751,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-16dfc564c869832105f79fdd",
+          "id": "summit-record-8e756b58026277acd1250110",
           "yard": "summit",
           "year": 2012,
           "make": "Chevrolet",
@@ -80417,7 +80417,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-b7caffa4e5f65b27bb958e27",
+          "id": "summit-record-6b3c665c215809e0e97c5ff3",
           "yard": "summit",
           "year": 2011,
           "make": "Chevrolet",
@@ -83341,7 +83341,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-f0c098172ae02a6537667239",
+          "id": "summit-record-adc69b9e4e21fc4cfca2ab85",
           "yard": "summit",
           "year": 2009,
           "make": "Chevrolet",
@@ -92232,7 +92232,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-10cccd78c1b7f7da6214e068",
+          "id": "summit-record-988726a63c4811f7a3b452db",
           "yard": "summit",
           "year": 2000,
           "make": "Chevrolet",
