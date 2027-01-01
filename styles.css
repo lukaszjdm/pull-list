@@ -234,3 +234,5 @@ body.dark #detail .pl-clean-spec-row span{color:#b5d7ff!important}
   background:transparent;
   white-space:normal;
 }
+
+.stale-warning{display:block;margin-bottom:6px;color:#d97706;font-size:1.05em}

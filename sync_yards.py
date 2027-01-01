@@ -20,9 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PATH = ROOT / 'yard-inventory.json'
 JS_PATH = ROOT / 'yard-inventory.js'
 YARDS = {
-    'north': 'https://www.pyp.com/inventory/chicago-north-1581/',
-    'south': 'https://www.pyp.com/inventory/chicago-south-1585/',
-    'island': 'https://www.pyp.com/inventory/blue-island-1582/',
+    'north': 'https://www.pyp.com/yard-inventory/4555-w-north-avenue',
+    'south': 'https://www.pyp.com/yard-inventory/3130-s-st-louis-ave',
+    'island': 'https://www.pyp.com/yard-inventory/2247-141st-street',
 }
 HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; PullListInventory/1.1; personal inventory reader)'}
 VIN = re.compile(r'\b(?:VIN\s*)?([A-HJ-NPR-Z0-9]{17})\b', re.I)
@@ -37,8 +37,15 @@ SPACE = re.compile(r'\bSpace\s+(\d+[A-Z]?)\b', re.I)
 SECTION = re.compile(r'\bSection\s+(.+?)\s*\|?\s*Row\b', re.I)
 STOCK = re.compile(r'\b(158[125]-\d{4,})\b')
 AVAILABLE = re.compile(r'\bAvailable\s*[:|]?\s*(\d{1,2}/\d{1,2}/\d{4})\b', re.I)
-MAX_PAGES = 200   # Safety guard; hitting it is an error, not a successful full scan.
-PAGE_DELAY_SECONDS = 0.3
+MAX_PAGES = 400   # Safety guard; hitting it is an error, not a successful full scan.
+PAGE_DELAY_SECONDS = 1.0
+# LKQ lists 10 cars a page, so a full scan is hundreds of requests. Scan at most
+# about once a day, even though the workflow (and Summit) runs more often.
+LKQ_MIN_HOURS_BETWEEN_SCANS = 20
+# A scan far smaller than the saved list is a parser problem, not a real change.
+MIN_SHARE_OF_PREVIOUS = 0.5
+# Vehicle cards use <h2> since the December 2026 redesign; <h3> was the old layout.
+CARD_HEADINGS = ('h2', 'h3')
 
 
 def safe_image_url(value, base_url):
@@ -70,7 +77,7 @@ def vehicle_image(h, base_url):
             break
         if parent.name not in ('article', 'li', 'div', 'section'):
             continue
-        if len(parent.find_all('h3')) == 1 and parent.find('img'):
+        if len(parent.find_all(CARD_HEADINGS)) == 1 and parent.find('img'):
             container = parent
             break
     if container is None:
@@ -102,7 +109,7 @@ def vehicle_url(h, base_url):
 def parse(html, yard):
     soup = BeautifulSoup(html, 'html.parser')
     vehicles, seen = [], set()
-    for h in soup.find_all('h3'):
+    for h in soup.find_all(CARD_HEADINGS):
         title = ' '.join(h.stripped_strings)
         m = re.match(r'^(\d{4})\s+(.+)$', title)
         if not m:
@@ -123,7 +130,7 @@ def parse(html, yard):
         for node in h.next_elements:
             if node is h:
                 continue
-            if getattr(node, 'name', None) == 'h3':
+            if getattr(node, 'name', None) in CARD_HEADINGS:
                 break
             if getattr(node, 'name', None) in ('script', 'style'):
                 continue
@@ -167,12 +174,12 @@ def parse(html, yard):
 
 
 def next_page(html, current_url, base_url):
-    """Only follow the actual public 'Next Page' navigation on this yard path."""
+    """Only follow the actual public 'More vehicles' / 'Next Page' navigation on this yard path."""
     soup = BeautifulSoup(html, 'html.parser')
     base = urlparse(base_url)
     for a in soup.find_all('a', href=True):
         label = ' '.join(a.stripped_strings).lower()
-        if 'next page' not in label:
+        if 'more vehicles' not in label and 'next page' not in label:
             continue
         link = urljoin(current_url, a['href'])
         parsed = urlparse(link)
@@ -196,6 +203,10 @@ def fetch_all_pages(yard, base_url, session=None, delay=PAGE_DELAY_SECONDS, max_
             raise RuntimeError(f'Reached safety limit of {max_pages} pages; existing snapshot retained')
         visited.add(page_url)
         response = session.get(page_url, headers=HEADERS, timeout=35)
+        if response.status_code == 404 and count >= 2:
+            # The redesigned site answers 404 past the final page.
+            print(f'{yard}: end of inventory (404) after page {count}', flush=True)
+            break
         response.raise_for_status()
         cars = parse(response.text, yard)
         if not cars:
@@ -235,6 +246,17 @@ def fetch_all_pages(yard, base_url, session=None, delay=PAGE_DELAY_SECONDS, max_
 from summit_official import fetch_summit as fetch_official_summit
 SUMMIT_SOURCE = 'https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501'
 
+def scanned_recently(entry, now):
+    """True when the last good scan is recent enough to keep."""
+    if entry.get('status') != 'partial' or not entry.get('vehicles'):
+        return False
+    try:
+        checked = dt.datetime.fromisoformat(entry['checkedAt'].replace('Z', '+00:00'))
+    except (KeyError, ValueError):
+        return False
+    return now - checked < dt.timedelta(hours=LKQ_MIN_HOURS_BETWEEN_SCANS)
+
+
 def main():
     feed = json.loads(PATH.read_text()) if PATH.exists() else {'format': 'pull-list-yard-feed-v1', 'yards': {}}
     feed['format'] = 'pull-list-yard-feed-v1'
@@ -242,10 +264,17 @@ def main():
     succeeded = 0
     for yard, url in YARDS.items():
         old = feed.setdefault('yards', {}).get(yard, {})
+        if scanned_recently(old, dt.datetime.now(dt.timezone.utc)):
+            print(f'{yard}: scanned within {LKQ_MIN_HOURS_BETWEEN_SCANS}h; keeping {len(old["vehicles"])} vehicles', flush=True)
+            succeeded += 1
+            continue
         try:
             vehicles, pages = fetch_all_pages(yard, url)
             if not vehicles:
                 raise RuntimeError('No verified vehicles')
+            previous_count = len(old.get('vehicles') or [])
+            if len(vehicles) < previous_count * MIN_SHARE_OF_PREVIOUS:
+                raise RuntimeError(f'Only {len(vehicles)} vehicles against {previous_count} saved; refusing incomplete replacement')
             feed['yards'][yard] = {
                 'status': 'partial', 'checkedAt': now, 'sourceUrl': url,
                 'message': f'Scanned {pages} populated publicly linked inventory pages ({len(vehicles)} unique vehicles). Availability may change; verify at the yard.',

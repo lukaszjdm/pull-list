@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const YARDS={north:{name:'LKQ Chicago North',url:'https://www.pyp.com/inventory/chicago-north-1581/'},south:{name:'LKQ Chicago South',url:'https://www.pyp.com/inventory/chicago-south-1585/'},island:{name:'LKQ Blue Island',url:'https://www.pyp.com/inventory/blue-island-1582/'},summit:{name:'Pick-n-Pull Summit',url:'https://www.picknpull.com/check-inventory/vehicle-search'},demo:{name:'Demo · Sample data',url:''}};
+const YARDS={north:{name:'LKQ Chicago North',url:'https://www.pyp.com/yard-inventory/4555-w-north-avenue'},south:{name:'LKQ Chicago South',url:'https://www.pyp.com/yard-inventory/3130-s-st-louis-ave'},island:{name:'LKQ Blue Island',url:'https://www.pyp.com/yard-inventory/2247-141st-street'},summit:{name:'Pick-n-Pull Summit',url:'https://www.picknpull.com/check-inventory/vehicle-search'},demo:{name:'Demo · Sample data',url:''}};
 const DEMO={id:'demo-mazda6',yard:'demo',year:2016,make:'Mazda',model:'Mazda6',trim:'Sport/GX',row:'—',vin:'JM1GJ1U51G1409961',engine:'2.5L 4-cylinder',body:'Sedan',demo:true};
 const AUDI_DEMO={id:'demo-audi-a6',yard:'demo',year:2012,make:'Audi',model:'A6',trim:'Not confirmed',row:'—',vin:'WAUDFAFC5CN134675',engine:'2.0L 4-cylinder',body:'Sedan',demo:true};
 const FORD_DEMO={id:'demo-ford-f250',yard:'demo',year:2011,make:'Ford',model:'F-250 SD',trim:'Not confirmed',row:'—',vin:'1FT7X2B61BEC79617',engine:'6.2L V8 gasoline',body:'Pickup',demo:true};
@@ -516,6 +516,25 @@ else if (sort === 'name') {
 
       return `${name}: ${count} vehicles; ${state}`;
     }).join(' | ');
+
+    // Lists older than two days get a plain warning.
+    const old = keys
+      .map(key => ({
+        name: YARDS[key].name,
+        days: Math.floor(
+          (Date.now() - Date.parse(liveFeed.yards?.[key]?.checkedAt)) / 864e5
+        )
+      }))
+      .filter(item => item.days >= 2);
+
+    if (old.length) {
+      const warning = document.createElement('strong');
+      warning.className = 'stale-warning';
+      warning.textContent = '⚠ Old list: ' +
+        old.map(item => `${item.name} is ${item.days} days old`).join(', ') +
+        '. Cars may be gone.';
+      status.prepend(warning);
+    }
   }
 
   // Replace the old browse renderer with the
