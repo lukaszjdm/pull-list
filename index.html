@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link href="styles.css?v=20270101-stale-warning" rel="stylesheet"/>
+  <link href="styles.css?v=20270101-best-five" rel="stylesheet"/>
   <link href="pull-route.css?v=20261030-1" rel="stylesheet"/>
 </head>
 
@@ -105,7 +105,8 @@
             Sort
             <select id="sort">
               <option value="date-new" selected>Date added — newest first</option>
-              <option value="profit">Highest estimated profit</option>
+              <option value="profit">Best five parts together</option>
+              <option value="single">Best single part</option>
               <option value="date-old">Date added — oldest first</option>
               <option value="row">Row (walk order)</option>
               <option value="year">Newest year</option>
@@ -125,6 +126,11 @@
             <input id="yearMax" type="number" min="1900" max="2100" placeholder="Any"/>
           </label>
         </div>
+
+        <label class="checkrow quickrow">
+          <input id="quickOnly" type="checkbox"/>
+          Count quick pulls only (5–15 min)
+        </label>
 
         <div class="buttonrow">
           <button class="btn primary" id="addcar">+ Add vehicle</button>
@@ -254,9 +260,9 @@
 
       <div class="summarygrid">
         <div class="stat">
-          <small>Top estimated profit</small>
+          <small id="haulLabel">Best 5 parts</small>
           <strong id="topProfit">—</strong>
-          <small>Based on your price estimates</small>
+          <small>Est. net profit, 5+ sales each</small>
         </div>
 
         <div class="stat">
@@ -264,6 +270,11 @@
           <strong id="partCount">0</strong>
           <small>Check trim and condition</small>
         </div>
+      </div>
+
+      <div class="panel" id="haulPanel" hidden>
+        <h2>Pull these first</h2>
+        <ol id="haulList"></ol>
       </div>
 
       <div class="sectionheading">
@@ -355,7 +366,8 @@
 <!-- WEBSITE DATA & LOGIC -->
 <script src="yard-inventory.js"></script>
 <script src="seed.js"></script>
-<script src="app.js?v=20270101-stale-warning"></script>
+<script src="pull-time.js?v=20270101-1"></script>
+<script src="app.js?v=20270101-best-five"></script>
 <script src="scan-vin.js?v=20261027-2"></script>
 <script src="pull-route.js?v=20261030-row-profit"></script>
 

@@ -59,6 +59,15 @@ class ParserTest(unittest.TestCase):
         self.assertFalse(sync_yards.scanned_recently({**entry, 'status': 'stale'}, now))
         self.assertFalse(sync_yards.scanned_recently({**entry, 'checkedAt': '2026-12-31T00:00:00Z'}, now))
 
+    def test_feed_check_flags_old_yards(self):
+        import check_feed
+        now = sync_yards.dt.datetime(2027, 1, 3, tzinfo=sync_yards.dt.timezone.utc)
+        feed = {'yards': {y: {'checkedAt': '2027-01-02T12:00:00Z'} for y in check_feed.YARDS}}
+        self.assertEqual(check_feed.overdue(feed, now), [])
+        feed['yards']['north']['checkedAt'] = '2027-01-01T06:00:00Z'
+        del feed['yards']['south']
+        self.assertEqual([p.split(':')[0] for p in check_feed.overdue(feed, now)], ['north', 'south'])
+
     def test_no_fake_cars(self):
         self.assertEqual(parse('<h2>Latest News</h2>', 'south'), [])
 

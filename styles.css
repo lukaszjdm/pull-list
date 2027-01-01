@@ -236,3 +236,14 @@ body.dark #detail .pl-clean-spec-row span{color:#b5d7ff!important}
 }
 
 .stale-warning{display:block;margin-bottom:6px;color:#d97706;font-size:1.05em}
+
+.quickrow{display:flex;min-height:44px;font-size:14px}
+.quickrow input{width:20px;height:20px;min-height:0;padding:0}
+#haulPanel{margin-top:12px}
+#haulList{list-style:none;margin:10px 0 0;padding:0}
+#haulList li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+#haulList li:first-child{border-top:0}
+#haulList small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+#haulList b{color:var(--accent);white-space:nowrap}
+.tag.pl-time-quick{color:#22a55b}
+.tag.pl-time-heavy{color:var(--warn)}

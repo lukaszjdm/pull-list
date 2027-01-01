@@ -58,3 +58,8 @@ jobs:
 
           git pull --rebase origin main
           git push origin HEAD:main
+
+      # Runs last, so good data is already saved. A failed run is what makes
+      # GitHub show a red X and send its failure notification.
+      - name: Check every yard is up to date
+        run: python check_feed.py

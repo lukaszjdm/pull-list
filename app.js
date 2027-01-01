@@ -95,6 +95,22 @@ const browsePartSummary = car => {
 const profit=p=>num(p.salePrice)*(1-db.fee/100)-num(p.yardCost)-num(p.shipping)-num(db.other);
 const photoUrl=c=>{try{let u=new URL(c.imageUrl);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
 const availableLabel=c=>{if(!c.availableDate)return '';let d=new Date(c.availableDate+'T12:00:00');return Number.isFinite(d.getTime())?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):c.availableDate};
+// Best five different parts on a car, using the same evidence rule as maxProfit.
+const HAUL_SIZE=5,QUICK_KEY='pulllist-quick-only';
+let quickOnly=false;try{quickOnly=localStorage.getItem(QUICK_KEY)==='1'}catch{}
+function bestHaul(c){
+  const best=new Map();
+  for(const p of carParts(c)){
+    if(p.group!=='general'||num(p.soldCount)<5)continue;
+    if(quickOnly&&PLPullTime.of(p)!=='quick')continue;
+    const value=profit(p);if(!(value>0))continue;
+    const family=PLPullTime.family(p),held=best.get(family);
+    if(!held||value>held.value)best.set(family,{part:p,value});
+  }
+  const items=[...best.values()].sort((x,y)=>y.value-x.value).slice(0,HAUL_SIZE);
+  return {items,total:items.length?items.reduce((sum,x)=>sum+x.value,0):null};
+}
+const haulLabel=n=>n?`Best ${n}${quickOnly?' quick':''} part${n===1?'':'s'}`:quickOnly?'No proven quick parts':'No proven parts';
 const maxProfit=c=>{let parts=carParts(c).filter(p=>p.group==='general'&&num(p.soldCount)>=5);return parts.length?Math.max(...parts.map(profit)):null};
 
 const potentialProfit = car => {
@@ -120,9 +136,16 @@ else if(liveError)$('#inventoryStatus').textContent=liveError+' · '+keys.map(k=
 else if(!liveFeed)$('#inventoryStatus').textContent='Loading yard inventory feed…';
 else $('#inventoryStatus').textContent=keys.map(k=>{const item=liveFeed.yards[k];if(!item)return YARDS[k].name+': not connected';const d=item.checkedAt?new Date(item.checkedAt).toLocaleString():'unknown';return YARDS[k].name+': '+(item.vehicles||[]).length+' vehicles; '+item.status+'; last checked '+d+' — '+(item.message||'')}).join(' | ');
 $$('[data-open]').forEach(b=>b.onclick=()=>{current=allCars().find(c=>c.id===b.dataset.open);nav('detail');renderDetail()});}
+function renderHaul(){
+  const {items,total}=bestHaul(current);
+  $('#topProfit').textContent=total===null?'—':money(total);
+  $('#haulLabel').textContent=haulLabel(items.length);
+  $('#haulList').innerHTML=items.map(({part,value})=>`<li><span>${safe(part.name)}<small>${safe(PLPullTime.labels[PLPullTime.of(part)])}</small></span><b>${money(value)}</b></li>`).join('');
+  $('#haulPanel').hidden=!items.length;
+}
 function renderDetail(){if(!current)return;current=allCars().find(c=>c.id===current.id);if(!current){current=null;nav('browse');return}$('#carYard').textContent=(YARDS[current.yard]?.name||'Yard')+(current.demo?' · RESEARCH ONLY':' · YARD INVENTORY');$('#carTitle').textContent=`${current.year} ${current.make} ${current.model}`;$('#carMeta').textContent=[current.trim,current.body,current.engine,'Row '+(current.row||'—')].filter(Boolean).join(' · ');$('#carVin').textContent=current.vin?'VIN: '+current.vin:'VIN not entered';const p=photoUrl(current);$('#carPhoto').innerHTML=p?`<img src="${safe(p)}" alt="${safe(current.year+' '+current.make+' '+current.model)} yard photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true">`:'';$('#carPhoto').hidden=!p;
-const details=[['VIN',current.vin],['Generation',current.generation],['Trim',current.trim&&current.trim!=='Not confirmed'?current.trim:'Not confirmed'],['Body style',current.body],['Engine',current.engine],['Fuel',current.fuel],['Drivetrain',current.drivetrain],['Transmission',current.transmission],['Yard section',current.section],['Yard row',current.row],['Space',current.space],['Stock ID',current.stock],['Available in yard since',availableLabel(current)],['Inventory source',current.source]];$('#vehicleSpecs').innerHTML=details.map(([label,val])=>`<div class="spec-item"><small>${safe(label)}</small><strong>${safe(val || 'Not available')}</strong></div>`).join('');$('#topProfit').textContent=maxProfit(current)===null?'—':money(maxProfit(current));let parts=carParts(current);$('#partCount').textContent=parts.length;$('#removeCar').disabled=!!current.demo;
-const labels={general:['Best general opportunities','At least five reported sold comparisons; verify current market prices.'],thin:['Thin evidence — verify before pulling','Fewer than five reported sold comparisons; these do not set vehicle ranking.'],fitment:['Must verify trim / equipment','Confirm required trim, transmission or equipment on the actual vehicle.']};$('#parts').innerHTML=Object.entries(labels).map(([g,[name,desc]])=>{let ps=parts.filter(p=>p.group===g).sort((a,b)=>profit(b)-profit(a));return `<section class="partgroup"><h2>${name} (${ps.length})</h2><p>${desc}</p>${ps.length?ps.map(p=>`<article class="part"><div class="parthead"><div><h3>${safe(p.name)}</h3><small>${safe(p.variant||p.condition||'')} ${p.variant&&p.condition?'· '+safe(p.condition):''}</small>${partYearBadges(p,current?.year)}${g!=='general'?`<span class="tag warn">${g==='thin'?'Thin evidence':'Verify fitment'}</span>`:''}${g==='fitment'&&num(p.soldCount)<5?'<span class="tag warn">Thin evidence</span>':''}</div><div class="profit">${money(profit(p))}<small>Est. net profit</small></div></div><div class="metrics"><div class="metric"><small>Est. sale price</small><b>${money(p.salePrice)}</b></div><div class="metric"><small>Yard cost</small><b>${money(p.yardCost)}</b></div><div class="metric"><small>Shipping</small><b>${money(p.shipping)}</b></div><div class="metric"><small>Sold comps*</small><b>${safe(p.soldCount??'—')}</b></div></div><small>*Reported by imported source, not live verified · Fee ${db.fee}%${p.notes?' · '+safe(p.notes):''}</small><div class="buttonrow"><button class="btn primary" data-ebay="${safe(p.id)}">eBay sold ↗</button><button class="btn" data-editpart="${safe(p.id)}">Edit price / part</button><button class="btn danger" data-deletepart="${safe(p.id)}">Remove ×2</button></div></article>`).join(''):'<div class="empty">No matching parts</div>'}</section>`}).join('');wireParts();}
+const details=[['VIN',current.vin],['Generation',current.generation],['Trim',current.trim&&current.trim!=='Not confirmed'?current.trim:'Not confirmed'],['Body style',current.body],['Engine',current.engine],['Fuel',current.fuel],['Drivetrain',current.drivetrain],['Transmission',current.transmission],['Yard section',current.section],['Yard row',current.row],['Space',current.space],['Stock ID',current.stock],['Available in yard since',availableLabel(current)],['Inventory source',current.source]];$('#vehicleSpecs').innerHTML=details.map(([label,val])=>`<div class="spec-item"><small>${safe(label)}</small><strong>${safe(val || 'Not available')}</strong></div>`).join('');renderHaul();let parts=carParts(current);$('#partCount').textContent=parts.length;$('#removeCar').disabled=!!current.demo;
+const labels={general:['Best general opportunities','At least five reported sold comparisons; verify current market prices.'],thin:['Thin evidence — verify before pulling','Fewer than five reported sold comparisons; these do not set vehicle ranking.'],fitment:['Must verify trim / equipment','Confirm required trim, transmission or equipment on the actual vehicle.']};$('#parts').innerHTML=Object.entries(labels).map(([g,[name,desc]])=>{let ps=parts.filter(p=>p.group===g).sort((a,b)=>profit(b)-profit(a));return `<section class="partgroup"><h2>${name} (${ps.length})</h2><p>${desc}</p>${ps.length?ps.map(p=>`<article class="part"><div class="parthead"><div><h3>${safe(p.name)}</h3><small>${safe(p.variant||p.condition||'')} ${p.variant&&p.condition?'· '+safe(p.condition):''}</small><span class="tag pl-time-${PLPullTime.of(p)}">${safe(PLPullTime.labels[PLPullTime.of(p)])}</span>${partYearBadges(p,current?.year)}${g!=='general'?`<span class="tag warn">${g==='thin'?'Thin evidence':'Verify fitment'}</span>`:''}${g==='fitment'&&num(p.soldCount)<5?'<span class="tag warn">Thin evidence</span>':''}</div><div class="profit">${money(profit(p))}<small>Est. net profit</small></div></div><div class="metrics"><div class="metric"><small>Est. sale price</small><b>${money(p.salePrice)}</b></div><div class="metric"><small>Yard cost</small><b>${money(p.yardCost)}</b></div><div class="metric"><small>Shipping</small><b>${money(p.shipping)}</b></div><div class="metric"><small>Sold comps*</small><b>${safe(p.soldCount??'—')}</b></div></div><small>*Reported by imported source, not live verified · Fee ${db.fee}%${p.notes?' · '+safe(p.notes):''}</small><div class="buttonrow"><button class="btn primary" data-ebay="${safe(p.id)}">eBay sold ↗</button><button class="btn" data-editpart="${safe(p.id)}">Edit price / part</button><button class="btn danger" data-deletepart="${safe(p.id)}">Remove ×2</button></div></article>`).join(''):'<div class="empty">No matching parts</div>'}</section>`}).join('');wireParts();}
     
 
 // A search listing's advertised years are not the same as confirmed fitment.
@@ -178,11 +201,11 @@ function soldUrl(p,c){
 function wireParts(){$$('[data-ebay]').forEach(b=>b.onclick=()=>{const p=db.parts.find(p=>p.id===b.dataset.ebay);window.open(soldUrl(p,current),'_blank','noopener,noreferrer')});$$('[data-editpart]').forEach(b=>b.onclick=()=>openPart(db.parts.find(p=>p.id===b.dataset.editpart)));$$('[data-deletepart]').forEach(b=>b.onclick=()=>twice('part-'+b.dataset.deletepart,()=>{db.parts=db.parts.filter(p=>p.id!==b.dataset.deletepart);save();flash('Part removed from all matching vehicles.')}));}
 function twice(key,action){if(confirmKey===key&&Date.now()<confirmUntil){confirmKey='';action()}else{confirmKey=key;confirmUntil=Date.now()+5000;flash('Tap the same Remove button again within 5 seconds to confirm.')}}
 function renderDB(){let q=$('#dbsearch').value.toLowerCase();let ps=db.parts.filter(p=>(p.make+' '+p.model+' '+p.name+' '+p.variant).toLowerCase().includes(q));$('#dblist').innerHTML=ps.map(p=>`<div class="dbrow"><div><b>${safe(p.name)}</b><small style="display:block;color:var(--muted)">${safe(p.make)} ${safe(p.model)} · Research ${safe(researchYearLabel(p))}${listingTitleYears(p,p.startYear)?' · eBay title '+safe(yearBadgeData(p,p.startYear).advertised):''} · ${money(p.salePrice)}</small></div><div class="buttonrow"><button class="btn" data-dbedit="${safe(p.id)}">Edit</button><button class="btn danger" data-dbremove="${safe(p.id)}">×2</button></div></div>`).join('')||'<p class="muted">No parts found.</p>';$$('[data-dbedit]').forEach(b=>b.onclick=()=>openPart(db.parts.find(p=>p.id===b.dataset.dbedit)));$$('[data-dbremove]').forEach(b=>b.onclick=()=>twice('part-'+b.dataset.dbremove,()=>{db.parts=db.parts.filter(p=>p.id!==b.dataset.dbremove);save();flash('Part removed.')}));}
-function modal(title,fields,handler){$('#modalTitle').textContent=title;$('#fields').innerHTML=fields;modalSave=handler;$('#modal').showModal();$('#fields input:not([type=checkbox]),#fields select').at(0)?.focus()}
+function modal(title,fields,handler){$('#modalTitle').textContent=title;$('#fields').innerHTML=fields;modalSave=handler;$('#modal').showModal();$('#fields input:not([type=checkbox]),#fields select')?.focus()}
 const field=(label,key,value='',type='text',extra='')=>`<label>${label}<input name="${key}" type="${type}" value="${safe(value)}" ${extra}></label>`;
 const selected=(items,val)=>items.map(x=>`<option value="${safe(x[0])}" ${x[0]===val?'selected':''}>${safe(x[1])}</option>`).join('');
 function openCar(c){let yard=c?.yard||($('#yard').value==='all'||$('#yard').value==='demo'?'north':$('#yard').value);modal(c?'Edit vehicle':'Add vehicle',`${field('Year','year',c?.year||'', 'number','required min="1900" max="2100"')}${field('Make','make',c?.make||'', 'text','required')}${field('Model','model',c?.model||'', 'text','required')}<label>Yard<select name="yard">${selected(Object.entries(YARDS).filter(([k])=>k!=='demo').map(([k,v])=>[k,v.name]),yard)}</select></label>${field('Row','row',c?.row||'')}${field('Trim','trim',c?.trim||'')}${field('VIN (optional)','vin',c?.vin||'')}${field('Engine (optional)','engine',c?.engine||'')}${field('Body style','body',c?.body||'')}`,v=>{const obj={id:c?.id||crypto.randomUUID(),year:+v.year,make:v.make.trim(),model:v.model.trim(),yard:v.yard,row:v.row,trim:v.trim,vin:v.vin.toUpperCase(),engine:v.engine,body:v.body};if(c){Object.assign(c,obj);current=obj}else{db.cars.push(obj)}save();flash('Vehicle saved on this device.')});}
-function openPart(p){const base=p||{make:current?.make||'Mazda',model:current?.model||'Mazda6',startYear:current?.year||2016,endYear:current?.year||2016,name:'',variant:'',condition:'',group:'general',salePrice:'',yardCost:'',shipping:0,soldCount:0,pullTime:'moderate',notes:'',searchTitle:''};modal(p?'Edit price / part':'Add recommended part',`${field('Make','make',base.make,'text','required')}${field('Model','model',base.model,'text','required')}<div class="side">${field('Research start year','startYear',base.startYear,'number','required')}${field('Research end year','endYear',base.endYear,'number','required')}</div>${field('Part name','name',base.name,'text','required')}${field('Trim / variant','variant',base.variant)}${field('Fitment notes','condition',base.condition)}<label>Section<select name="group">${selected([['general','General opportunities'],['thin','Thin evidence'],['fitment','Verify trim / equipment']],base.group)}</select></label><div class="side">${field('Estimated eBay item selling price ($)','salePrice',base.salePrice,'number','step="0.01" min="0" required')}${field('Yard cost ($)','yardCost',base.yardCost,'number','step="0.01" min="0" required')}</div><div class="side">${field('Shipping cost ($)','shipping',base.shipping,'number','step="0.01" min="0"')}${field('Sold comparisons','soldCount',base.soldCount,'number','min="0"')}</div>${field('eBay sold search title','searchTitle',base.searchTitle)}<label>Notes<textarea name="notes">${safe(base.notes)}</textarea></label><p class="hint">Research years determine which vehicle years show this recommendation. A broader eBay title year range is not verified fitment. Confirm OEM numbers, model, trim and options before widening research years. Profit subtracts yard cost, shipping, fees (${db.fee}%) and other costs.</p>`,v=>{if(+v.endYear<+v.startYear){flash('End year must be at least start year.');return false}const result={...base,id:p?.id||crypto.randomUUID(),make:v.make.trim(),model:v.model.trim(),startYear:+v.startYear,endYear:+v.endYear,name:v.name.trim(),variant:v.variant,condition:v.condition,group:v.group,salePrice:num(v.salePrice),yardCost:num(v.yardCost),shipping:num(v.shipping),soldCount:num(v.soldCount),notes:v.notes,searchTitle:v.searchTitle,edited:true};if(p)Object.assign(p,result);else db.parts.push(result);save();flash('Part saved on this device.')})}
+function openPart(p){const base=p||{make:current?.make||'Mazda',model:current?.model||'Mazda6',startYear:current?.year||2016,endYear:current?.year||2016,name:'',variant:'',condition:'',group:'general',salePrice:'',yardCost:'',shipping:0,soldCount:0,pullTime:'moderate',notes:'',searchTitle:''};modal(p?'Edit price / part':'Add recommended part',`${field('Make','make',base.make,'text','required')}${field('Model','model',base.model,'text','required')}<div class="side">${field('Research start year','startYear',base.startYear,'number','required')}${field('Research end year','endYear',base.endYear,'number','required')}</div>${field('Part name','name',base.name,'text','required')}${field('Trim / variant','variant',base.variant)}${field('Fitment notes','condition',base.condition)}<label>Section<select name="group">${selected([['general','General opportunities'],['thin','Thin evidence'],['fitment','Verify trim / equipment']],base.group)}</select></label><div class="side">${field('Estimated eBay item selling price ($)','salePrice',base.salePrice,'number','step="0.01" min="0" required')}${field('Yard cost ($)','yardCost',base.yardCost,'number','step="0.01" min="0" required')}</div><div class="side">${field('Shipping cost ($)','shipping',base.shipping,'number','step="0.01" min="0"')}${field('Sold comparisons','soldCount',base.soldCount,'number','min="0"')}</div><label>Pull time<select name="pullTime">${selected(Object.entries(PLPullTime.labels),PLPullTime.of(base))}</select></label>${field('eBay sold search title','searchTitle',base.searchTitle)}<label>Notes<textarea name="notes">${safe(base.notes)}</textarea></label><p class="hint">Research years determine which vehicle years show this recommendation. A broader eBay title year range is not verified fitment. Confirm OEM numbers, model, trim and options before widening research years. Profit subtracts yard cost, shipping, fees (${db.fee}%) and other costs.</p>`,v=>{if(+v.endYear<+v.startYear){flash('End year must be at least start year.');return false}const result={...base,id:p?.id||crypto.randomUUID(),make:v.make.trim(),model:v.model.trim(),startYear:+v.startYear,endYear:+v.endYear,name:v.name.trim(),variant:v.variant,condition:v.condition,group:v.group,salePrice:num(v.salePrice),yardCost:num(v.yardCost),shipping:num(v.shipping),soldCount:num(v.soldCount),notes:v.notes,searchTitle:v.searchTitle,pullTime:v.pullTime,pullTimeSet:!!base.pullTimeSet||v.pullTime!==PLPullTime.of({...base,name:v.name}),edited:true};if(p)Object.assign(p,result);else db.parts.push(result);save();flash('Part saved on this device.')})}
 function openSettings(){modal('Settings & data',`<p class="hint">All edits and manually imported vehicle lists are stored in this browser using local storage. They are not synchronized across phones or backed up online. Export backups regularly.</p>${field('Estimated eBay fee (%)','fee',db.fee,'number','step="0.01" min="0" max="99"')}${field('Other per-part costs ($)','other',db.other,'number','step="0.01" min="0"')}<p class="hint">Current yard inventory is not automatically fetched. Import a CSV or visit the official yard website. No user account or backend is connected.</p>`,v=>{db.fee=num(v.fee);db.other=num(v.other);save()})}
 function csvParse(src){const rows=[];let row=[],v='',quoted=false;for(let i=0;i<src.length;i++){let c=src[i];if(c==='"'){if(quoted&&src[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&src[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x.trim()))rows.push(row);let hdr=rows.shift().map(x=>x.trim().toLowerCase().replace(/[^a-z0-9]/g,''));return rows.map(r=>Object.fromEntries(hdr.map((h,i)=>[h,r[i]||''])))}
 function chooseFile(accept,callback){let f=$('#file');f.accept=accept;fileCallback=callback;f.value='';f.click()}
@@ -308,7 +331,7 @@ async function vinDecode(){if(!current?.vin){flash('Edit this car to enter its V
     }
 
 
-else if (sort === 'profit') {
+else if (sort === 'profit' || sort === 'single') {
   const profitCache = new Map();
 
   const value = car => {
@@ -320,7 +343,9 @@ else if (sort === 'profit') {
     if (!profitCache.has(key)) {
   profitCache.set(
     key,
-    maxProfit(car) ?? potentialProfit(car)
+    sort === 'single'
+      ? maxProfit(car) ?? potentialProfit(car)
+      : bestHaul(car).total
   );
 }
 
@@ -405,7 +430,9 @@ else if (sort === 'name') {
 
   function vehicleCard(car) {
     const parts = carParts(car);
-    const best = maxProfit(car);
+    const haul = bestHaul(car);
+    const single = $('#sort').value === 'single';
+    const best = single ? maxProfit(car) : haul.total;
 
     const yardName = car.demo
       ? 'Research'
@@ -457,7 +484,7 @@ else if (sort === 'name') {
           </div>
 
           <small>
-            Top est. net profit
+            ${single ? 'Best single part' : haulLabel(haul.items.length)}
           </small>
 
 
@@ -768,6 +795,13 @@ $$('nav [data-nav]').forEach(b => {
 $('#yard').onchange = renderBrowse;
 $('#search').oninput = renderBrowse;
 $('#sort').onchange = renderBrowse;
+$('#quickOnly').checked = quickOnly;
+$('#quickOnly').onchange = event => {
+  quickOnly = event.target.checked;
+  try { localStorage.setItem(QUICK_KEY, quickOnly ? '1' : '0'); } catch {}
+  renderBrowse();
+  if (current) renderHaul();
+};
 $('#yearMin').oninput = renderBrowse;
 $('#yearMax').oninput = renderBrowse;
 
