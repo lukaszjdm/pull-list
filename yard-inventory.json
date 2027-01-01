@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2026-12-31T23:40:05.789455Z",
+  "generatedAt": "2027-01-01T07:01:50.887811Z",
   "yards": {
     "north": {
       "status": "stale",
@@ -73933,7 +73933,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2026-12-31T23:40:05.789455Z",
+      "checkedAt": "2027-01-01T07:01:50.887811Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1152 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
@@ -81216,7 +81216,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-39f84b0f06edefbaf6e916ae",
+          "id": "summit-record-118685c0163ff00d30a60eb6",
           "yard": "summit",
           "year": 2010,
           "make": "Toyota",
@@ -89682,7 +89682,7 @@
           "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501"
         },
         {
-          "id": "summit-record-81333886450d7bc698965b01",
+          "id": "summit-record-6d606cb252a8a4247e28b148",
           "yard": "summit",
           "year": 2004,
           "make": "Honda",
