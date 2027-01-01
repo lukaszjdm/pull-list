@@ -1,6 +1,6 @@
 {
   "format": "pull-list-yard-feed-v1",
-  "generatedAt": "2027-01-01T21:16:16.543595Z",
+  "generatedAt": "2027-01-01T23:46:02.609155Z",
   "yards": {
     "north": {
       "status": "partial",
@@ -75905,7 +75905,7 @@
     },
     "summit": {
       "status": "partial",
-      "checkedAt": "2027-01-01T21:16:16.543595Z",
+      "checkedAt": "2027-01-01T23:46:02.609155Z",
       "sourceUrl": "https://www.picknpull.com/check-inventory/vehicle-search?distance=10&zip=60501",
       "message": "Official Pick-n-Pull ZIP 60501 / 10-mile search: 1154 recognized Summit vehicles across 0 make searches. Coverage not independently verified (previous reference ~1144).",
       "makeCount": 0,
